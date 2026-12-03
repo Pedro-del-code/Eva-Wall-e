@@ -31,6 +31,15 @@ function criarGeometria() {
   return geo;
 }
 
+// ----- paleta cinza (tons em espaço linear): casca média, tela escura e olhos claros
+// só para dar separação e profundidade. Para voltar às cores originais: USAR_CINZA = false.
+const USAR_CINZA = true;
+const CINZAS = {
+  "Material.001": 0.28, // casca da cabeça
+  "Material.003": 0.025, // tela do rosto (mais escura)
+  Material: 0.6, // olhos (mais claros)
+};
+
 // ----- materiais (valores do Eve.mtl; cores em espaço linear, como no Blender) -----
 // Ns -> rugosidade (inverso da conversão do exportador do Blender); Ni -> IOR.
 // Material.001 tem metallic 0.2152 (Ka do .mtl / "reflectivity" do .dae); os outros 0.
@@ -40,7 +49,9 @@ function criarMaterial(nome) {
   const metallic = nome === "Material.001" ? m.Ka[0] : 0;
   return new THREE.MeshPhysicalMaterial({
     name: nome,
-    color: new THREE.Color().setRGB(r, g, b, THREE.LinearSRGBColorSpace),
+    color: USAR_CINZA
+      ? new THREE.Color().setRGB(CINZAS[nome], CINZAS[nome], CINZAS[nome], THREE.LinearSRGBColorSpace)
+      : new THREE.Color().setRGB(r, g, b, THREE.LinearSRGBColorSpace),
     roughness: 1 - Math.sqrt(m.Ns / 1000),
     metalness: metallic,
     ior: m.Ni,
@@ -112,5 +123,3 @@ renderer.setAnimationLoop(() => {
   renderer.render(scene, camera);
 });
 
-document.querySelector("#info").textContent =
-  `Eve — ${EVE.vertices.toLocaleString("pt-BR")} vértices · ${EVE.triangulos.toLocaleString("pt-BR")} triângulos · arraste para girar, role para zoom`;
