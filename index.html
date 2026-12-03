@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eve — modelo 3D em código</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0d0d0d; overflow: hidden; }
+    #cena { display: block; width: 100vw; height: 100vh; touch-action: none; }
+    #info { position: fixed; left: 0; right: 0; bottom: 10px; text-align: center;
+            font: 13px system-ui, sans-serif; color: #9a9a9a; pointer-events: none; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="cena"></canvas>
+  <div id="info">Carregando…</div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
