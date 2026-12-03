@@ -78,8 +78,16 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.5;
 
-// Eve
-const eve = new THREE.Mesh(criarGeometria(), EVE.grupos.map((g) => criarMaterial(g.material)));
+// Eve — modo "só o formato da cabeça": os olhos somem e a tela do rosto recebe o mesmo
+// material da casca, formando uma peça lisa. Para ver tudo de novo: SO_FORMATO_DA_CABECA = false.
+const SO_FORMATO_DA_CABECA = true;
+const materiais = {};
+for (const g of EVE.grupos) materiais[g.material] = criarMaterial(g.material);
+if (SO_FORMATO_DA_CABECA) {
+  materiais["Material"].visible = false; // olhos
+  materiais["Material.003"] = materiais["Material.001"]; // tela do rosto = casca
+}
+const eve = new THREE.Mesh(criarGeometria(), EVE.grupos.map((g) => materiais[g.material]));
 eve.castShadow = true;
 eve.receiveShadow = true;
 scene.add(eve);
